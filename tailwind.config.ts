@@ -9,6 +9,7 @@ const config: Config = {
 		// Updated to heroui path
 		"./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
 	],
+
 	theme: {
 		extend: {
 			fontFamily: {
@@ -33,7 +34,7 @@ const config: Config = {
 
 				// Shop primary green – used for buttons, badges, highlights across all pages
 				shop: {
-					DEFAULT: "#3498DB",
+					DEFAULT: "#2D68FF",
 					dark: "#2ea86f",
 					light: "#e8f7f0",
 				},
@@ -81,11 +82,16 @@ const config: Config = {
 			animation: {
 				"spin-slow": "spin 8s linear infinite",
 				"fade-in": "fadeIn 0.5s ease-in-out",
+				"infinite-scroll": "infinite-scroll 25s linear infinite",
 			},
 			keyframes: {
 				fadeIn: {
 					"0%": { opacity: "0" },
 					"100%": { opacity: "1" },
+				},
+				"infinite-scroll": {
+					from: { transform: "translateX(0)" },
+					to: { transform: "translateX(-50%)" },
 				},
 			},
 		},
@@ -97,6 +103,7 @@ const config: Config = {
 		},
 	},
 	darkMode: "class",
+
 	plugins: [
 		heroui({
 			themes: {

@@ -64,7 +64,7 @@ const Footer = () => {
             href="/"
             className="text-2xl font-black text-gray-900 tracking-tight inline-block"
           >
-            <span className="text-shop">R</span>edsolytics
+            <span className="text-shop">A</span>ppimus
           </Link>
           <p className="text-sm flex items-center gap-2 text-gray-500 leading-relaxed">
             <FaLocationDot />
@@ -91,7 +91,7 @@ const Footer = () => {
           </div>
 
           {/* Payment logos */}
-          {/* <div>
+          <div>
             <p className="text-xs text-gray-500 mb-2 font-medium">
               Secured Payment Gateways
             </p>
@@ -112,7 +112,7 @@ const Footer = () => {
                 className="h-6 object-contain"
               />
             </div>
-          </div> */}
+          </div>
         </div>
 
         {/* Column 2 – Company links */}

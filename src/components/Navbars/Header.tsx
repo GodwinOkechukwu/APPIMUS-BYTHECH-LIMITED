@@ -217,7 +217,7 @@ const Header = () => {
               href="/"
               className="flex-shrink-0 w-36 text-2xl font-black text-gray-900 tracking-tight"
             >
-              <span className="text-shop">R</span>edsolytics
+              <span className="text-shop">A</span>ppimus
             </Link>
 
             {/* Search bar */}
@@ -231,7 +231,7 @@ const Header = () => {
               />
               <button
                 onClick={handleSearch}
-                className="bg-shop text-white px-6 h-10 text-sm font-medium rounded-r-sm hover:bg-shop-dark transition-colors flex items-center gap-2 shrink-0"
+                className="bg-[#001834] text-white px-6 h-10 text-sm font-medium rounded-r-sm hover:bg-shop-dark transition-colors flex items-center gap-2 shrink-0"
               >
                 <FiSearch className="text-base" />
                 Search
@@ -242,22 +242,20 @@ const Header = () => {
             <div className="flex items-center gap-6 ">
               {/* Compare */}
               <button
-                onClick={() =>
-                  compareCount >= 2 && dispatch(setCompareOpen(true))
-                }
-                className="flex flex-col items-center gap-0.5 group cursor-pointer relative"
+                // onClick={() =>
+                //   compareCount >= 2 && dispatch(setCompareOpen(true))
+                // }
+                className="px-4 py-2 bg-[#fff]  border-1 border-[#001834]  text-sm font-semibold hover:bg-[#fff]/90 text-[#001834] rounded-md"
               >
-                <div className="relative">
-                  <BiTransfer className="text-2xl text-gray-500 group-hover:text-shop transition-colors" />
-                  {compareCount > 0 && (
-                    <span className="absolute -top-2 -right-2 size-4 bg-shop text-white text-[9px] font-black flex items-center justify-center rounded-full">
-                      {compareCount}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] text-gray-400 group-hover:text-shop transition-colors">
-                  Compare
-                </span>
+                Register
+              </button>
+              <button
+                // onClick={() =>
+                //   compareCount >= 2 && dispatch(setCompareOpen(true))
+                // }
+                className="px-4 py-2 bg-[#001834] text-sm font-semibold hover:bg-[#001834]/90 text-white rounded-md"
+              >
+                Login
               </button>
 
               {/* Wishlist */}
