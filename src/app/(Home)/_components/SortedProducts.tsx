@@ -21,8 +21,17 @@ import { FiHeart, FiBarChart2 } from "react-icons/fi";
 import { RootState } from "@src/components/set-up/redux/root-reducer";
 import { toggleWishlist } from "@src/components/Redux/Wishlist";
 import { toggleCompare } from "@src/components/Redux/Compare";
-import spill from "../../../../public/images/bluespill.png";
-import print from "../../../../public/images/blueprint.png";
+import img1 from "../../../../public/images/img1.png";
+import img2 from "../../../../public/images/imgg2.png";
+import img3 from "../../../../public/images/img3.png";
+import img4 from "../../../../public/images/img4.png";
+import img5 from "../../../../public/images/img5.png";
+import img6 from "../../../../public/images/img6.png";
+import img7 from "../../../../public/images/img7.png";
+import img8 from "../../../../public/images/img8.png";
+import img9 from "../../../../public/images/img9.png";
+import img10 from "../../../../public/images/img10.png";
+import img11 from "../../../../public/images/img11.png";
 
 /* ─────────────────────────────────────────────
    Home-page product card – matches the new UI
@@ -261,7 +270,7 @@ const PopularProductsSection = ({
               onClick={() => setActiveTab("all")}
               className={`text-sm px-3 py-1.5 transition-colors ${
                 activeTab === "all"
-                  ? "text-shop border-b-2 border-shop font-semibold"
+                  ? "text-shop border-2 rounded-lg border-shop font-semibold"
                   : "text-gray-500 hover:text-shop"
               }`}
             >
@@ -274,7 +283,7 @@ const PopularProductsSection = ({
                 onClick={() => setActiveTab(cat.id.toString())}
                 className={`text-sm px-3 py-1.5 transition-colors ${
                   activeTab === cat.id.toString()
-                    ? "text-shop border-b-2 border-shop font-semibold"
+                    ? "text-shop border-2 border-shop rounded-lg font-semibold"
                     : "text-gray-500 hover:text-shop"
                 }`}
                 dangerouslySetInnerHTML={{ __html: cat.name }}
@@ -367,69 +376,73 @@ const SortedProducts = () => {
 
   if (categoryIsError) return null;
 
+  const producers = [
+  { name: 'GM', src: img1 },
+  { name: 'Acer', src: img2 },
+  { name: 'Ubiquiti', src: img3 },
+  { name: 'Logitech', src: img4 },
+  { name: 'Lenovo', src: img5 },
+  { name: 'Gigabyte', src: img6 },
+  { name: 'Apple', src: img7 },
+  { name: 'Riotoro', src: img8 },
+  { name: 'Green Cell', src: img9 },
+  { name: 'Havit', src: img10 },
+];
+
   return (
     <>
       <PopularProductsSection
         allCategories={group1.length ? group1 : filteredCategories}
         categoryProductsMap={categoryProductsMap}
         isLoading={isLoading || categoryWpIsLoading}
-        title="Best Sellers"
-        description="Discover our curated collection of best sellers – handpicked favorites loved by our customers for their exceptional quality, performance, and value."
+        title="Popular Products"
       />
-      <section className="bg-gray-50 py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
-            {/* LEFT CONTENT */}
-            <div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
-                Get your next <br className="hidden sm:block" />
-                must-have Gadget
-              </h1>
+      <div className="w-full py-12 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <h2 className="text-[#1a2b4b] font-bold text-xl mb-8 ml-2">Producers</h2>
+        
+        {/* Container for the mask */}
+        <div className="relative w-full overflow-hidden border-y border-gray-100 py-6">
+          {/* Gradient Overlays for smooth fade effect at edges */}
+          <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
-              <p className="mt-6 text-gray-600 text-base lg:text-lg max-w-lg">
-                Collect the innovation you love. Explore our curated selection
-                of high-tech wonders, designed to elevate your daily life and
-                inspire your passions.
-              </p>
-
-              <button
-                onClick={() => {
-                  router.push("/category");
-                }}
-                className="mt-8 inline-flex items-center gap-2 bg-shop hover:bg-shop/90 text-white px-6 py-3 rounded-lg font-medium transition"
-              >
-                Buy Now
-                <span className="text-xl">→</span>
-              </button>
+          {/* Scrolling Content */}
+          <div className="flex w-fit animate-infinite-scroll hover:[animation-play-state:paused]">
+            {/* List 1 */}
+            <div className="flex items-center justify-around gap-12 md:gap-20 px-10">
+              {producers.map((logo, index) => (
+                <Picture
+                  key={`logo-1-${index}`}
+                  src={logo.src}
+                  alt={logo.name}
+                  className="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                />
+              ))}
             </div>
-
-            {/* RIGHT IMAGE SECTION */}
-            <div className="relative flex justify-center lg:justify-end">
-              {/* BLUE SPILL IMAGE */}
-              <Picture
-                src={spill}
-                alt={"spill"}
-                className="absolute w-[90%] max-w-md top-10 right-4 lg:right-10"
-              />
-
-              {/* PRODUCT IMAGE */}
-              <Picture
-                src={print}
-                alt={"print"}
-                className="relative w-[90%] max-w-md object-contain"
-              />
+            
+            {/* List 2 (The Duplicate for loop) */}
+            <div className="flex items-center justify-around gap-12 md:gap-20 px-10">
+              {producers.map((logo, index) => (
+                <Picture
+                  key={`logo-2-${index}`}
+                  src={logo.src}
+                  alt={logo.name}
+                  className="h-8 md:h-10 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                />
+              ))}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
 
       {group2.length > 0 && (
         <PopularProductsSection
           allCategories={group2}
           categoryProductsMap={categoryProductsMap}
           isLoading={isLoading || categoryWpIsLoading}
-          title="Best Sellers"
-          description="Discover our curated collection of best sellers – handpicked favorites loved by our customers for their exceptional quality, performance, and value."
+          title="Popular Products"
         />
       )}
     </>
@@ -437,3 +450,4 @@ const SortedProducts = () => {
 };
 
 export default SortedProducts;
+

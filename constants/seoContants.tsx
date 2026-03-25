@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 // 1. Core Configuration Constants
-export const SITE_NAME = "REDSOLYTICS TECHNOLOGIES LIMITED";
+export const SITE_NAME = "APPIMUS BYTHECH LIMITED";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://clowstack.com";
 export const TWITTER_HANDLE = "@ClowStack";
@@ -19,9 +19,9 @@ export const SEODATA: Record<string, SEOConfig> = {
   default: {
     title: `${SITE_NAME} | Empowering Businesses Through Technology`,
     description:
-      "REDSOLYTICS TECHNOLOGIES LIMITED cutting-edge software development, AI integration, and digital transformation strategies to scale modern enterprises.",
+      "APPIMUS BYTHECH LIMITED cutting-edge software development, AI integration, and digital transformation strategies to scale modern enterprises.",
     keywords: [
-      "REDSOLYTICS TECHNOLOGIES LIMITED",
+      "APPIMUS BYTHECH LIMITED",
       "Software Development Nigeria",
       "Digital Transformation",
       "AI Solutions for Business",
